@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1><i class="fas fa-check-circle"></i> To-Do List</h1>
+            <p class="subtitle">Организуйте ваши задачи эффективно</p>
+        </header>
+        
+        <div class="stats-panel">
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalTasks">0</span>
+                    <span class="stat-label">Всего</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="completedTasks">0</span>
+                    <span class="stat-label">Выполнено</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="remainingTasks">0</span>
+                    <span class="stat-label">Осталось</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" 
+                       id="taskInput" 
+                       placeholder="Что нужно сделать сегодня?"
+                       aria-label="Новая задача">
+                <button id="addTaskBtn" class="btn-primary">
+                    <i class="fas fa-plus"></i> Добавить
+                </button>
+            </div>
+            <div class="input-hint">
+                <small><i class="fas fa-info-circle"></i> Нажмите Enter для быстрого добавления</small>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Все задачи</button>
+            <button class="filter-btn" data-filter="active">Активные</button>
+            <button class="filter-btn" data-filter="completed">Выполненные</button>
+        </div>
+        
+        <div class="task-list-container">
+            <ul id="taskList" class="task-list">
+                <!-- Задачи будут добавляться здесь -->
+            </ul>
+            <div id="emptyMessage" class="empty-message" style="display: none;">
+                <i class="fas fa-clipboard-list"></i>
+                <h3>Список пуст</h3>
+                <p>Добавьте вашу первую задачу выше</p>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <button id="clearCompletedBtn" class="btn-secondary">
+                <i class="fas fa-trash-alt"></i> Очистить выполненные
+            </button>
+            <button id="clearAllBtn" class="btn-danger">
+                <i class="fas fa-broom"></i> Очистить все
+            </button>
+        </div>
+        
+        <footer class="app-footer">
+            <p>Всего задач: <span id="footerTotal">0</span> | Выполнено: <span id="footerCompleted">0</span></p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
